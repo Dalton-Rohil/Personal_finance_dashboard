@@ -1,0 +1,9 @@
+node_modules/
+.pnpm-store/
+dist/
+*.tsbuildinfo
+data/*.db*
+.env
+.DS_Store
+receipts/*
+!receipts/.gitkeep
