@@ -1,7 +1,7 @@
 import Database from 'better-sqlite3';
 import fs from 'node:fs';
 import path from 'node:path';
-const dir=path.resolve('data'); fs.mkdirSync(dir,{recursive:true});
+const dir=process.env.NOIR_DATA_DIR||path.resolve('data'); fs.mkdirSync(dir,{recursive:true});
 export const db=new Database(path.join(dir,'finance.db'));
 db.pragma('journal_mode = WAL'); db.pragma('foreign_keys = ON');
 db.exec(`

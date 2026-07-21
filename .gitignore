@@ -1,6 +1,9 @@
 node_modules/
 .pnpm-store/
 dist/
+desktop-dist/
+release/
+build/icon.iconset/
 *.tsbuildinfo
 data/*.db*
 .env
