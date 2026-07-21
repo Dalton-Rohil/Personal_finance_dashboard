@@ -113,7 +113,7 @@ NOIR_DATA_DIR=/tmp/noir-ledger-test pnpm start
 pnpm desktop:dist
 ```
 
-Installers are written to `release/`. The GitHub workflow builds both Apple Silicon and Intel installers when a version tag is pushed.
+Installers are written to `release/`. The local command and GitHub workflow build the Apple Silicon installer only.
 
 ## Limitations
 

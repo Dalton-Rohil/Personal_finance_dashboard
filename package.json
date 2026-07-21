@@ -15,7 +15,7 @@
     "start": "tsx server/index.ts",
     "test": "vitest run",
     "desktop:dev": "pnpm build:web && pnpm build:server && electron desktop/main.cjs",
-    "desktop:dist": "pnpm build:web && pnpm build:server && electron-rebuild -f -w better-sqlite3 && electron-builder --mac dmg --publish never"
+    "desktop:dist": "pnpm build:web && pnpm build:server && electron-rebuild -f -w better-sqlite3 && electron-builder --mac dmg --arm64 --publish never"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
@@ -52,7 +52,7 @@
     "mac": {
       "icon": "build/icon.png",
       "category": "public.app-category.finance",
-      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }],
+      "target": [{ "target": "dmg", "arch": ["arm64"] }],
       "artifactName": "Noir-Ledger-${version}-${arch}.${ext}"
     },
     "dmg": {
