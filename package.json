@@ -3,7 +3,7 @@
   "productName": "Noir Ledger",
   "description": "Private premium personal finance tracker for web and macOS",
   "author": "Dalton Rohil",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "type": "module",
   "main": "desktop/main.cjs",
@@ -15,7 +15,7 @@
     "start": "tsx server/index.ts",
     "test": "vitest run",
     "desktop:dev": "pnpm build:web && pnpm build:server && electron desktop/main.cjs",
-    "desktop:dist": "pnpm build:web && pnpm build:server && electron-rebuild -f -w better-sqlite3 && electron-builder --mac dmg"
+    "desktop:dist": "pnpm build:web && pnpm build:server && electron-rebuild -f -w better-sqlite3 && electron-builder --mac dmg --publish never"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
