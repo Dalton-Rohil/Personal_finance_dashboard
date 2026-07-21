@@ -1,42 +1,96 @@
 # Noir Ledger
 
-Noir Ledger is a premium private household-finance tracker with a black, white, and pale-orange interface. The same source produces:
+Noir Ledger is a private, self-hosted personal-finance application for a small group of friends. It runs from one Mac, stores data in SQLite on that Mac, and is shared privately through Tailscale.
 
-1. A browser app hosted by GitHub Pages, with data stored privately in that browser.
-2. A standalone macOS desktop app, with an Express API and local SQLite database.
+Each login has a completely separate financial workspace. The master account can create, disable, or permanently delete users, but cannot see another user's transactions, balances, goals, investments, debts, reports, or backups.
 
-## Open the web app
+## Privacy model
 
-After GitHub Pages is enabled, open:
+- No public registration
+- One first-run master account
+- Master-created usernames and temporary six-digit PINs
+- Salted `scrypt` PIN hashes; raw PINs are never stored
+- Private, HTTP-only, same-site session cookies
+- Login throttling after repeated failures
+- Database-level ownership checks on every financial query and mutation
+- Personal exports and backups never include another user’s records
+- Maximum of five active accounts
 
-**https://dalton-rohil.github.io/Personal_finance_dashboard/**
+## Install on the host Mac
 
-The web edition is fully static and needs no server account. Its data is stored in the browser's local storage on that device. Use **Settings → Download JSON backup** regularly. Clearing browser/site data also clears the working copy.
+Download `Noir-Ledger-2.0.0-arm64.dmg`, open it, and drag **Noir Ledger** into **Applications**.
 
-## Install on macOS
+The app is not Apple-notarized. For the first launch, Control-click **Noir Ledger**, choose **Open**, then confirm.
 
-Download the latest `Noir-Ledger-*.dmg` from the repository's **Actions** artifact or a GitHub Release, open it, and drag **Noir Ledger** into **Applications**.
+On first launch:
 
-Because the current build is not Apple-notarized, macOS may block the first launch. Control-click the app, choose **Open**, then confirm **Open** once. Future launches work normally.
+1. Create your master display name, username, and six-digit PIN.
+2. Open **User Management**.
+3. Create one username and temporary six-digit PIN for each friend.
+4. Give credentials to each friend privately.
+5. Ask each friend to sign in and change the temporary PIN under **Settings**.
 
-Desktop data is stored separately from the app in the standard macOS Application Support folder:
+The desktop database is stored at:
 
 `~/Library/Application Support/Noir Ledger/data/finance.db`
 
-## Features
+## Private access with Tailscale
 
-- Household and individual dashboards for up to four people
-- Indian rupee and lakh/crore number formatting
-- Integer-paise calculations to avoid floating-point money errors
-- Income, expense, transfer, savings, investment, debt, loan, refund, and adjustment records
-- Transaction add, edit, delete, search, and per-person/month filtering
-- Accounts, categories, budgets, savings goals, investments, debts, and reports
-- Interactive cash-flow, category, and monthly comparison charts
-- CSV export, JSON backup, and print-to-PDF reports
-- Responsive desktop, tablet, and mobile interface
-- Demo household covering multiple months
+Tailscale is the recommended free hosting method. The Mac remains the server and source of truth. It must stay powered on, awake, connected to the internet, signed into Tailscale, and running Noir Ledger.
 
-## Local web development
+1. Install Tailscale on the host Mac and create a Personal tailnet.
+2. Invite each friend to the tailnet.
+3. Have each friend install Tailscale and accept the invitation.
+4. Launch Noir Ledger on the Mac.
+5. In Terminal on the Mac, run:
+
+   ```bash
+   tailscale serve --bg 3219
+   ```
+
+6. Tailscale prints a private HTTPS URL similar to:
+
+   `https://your-mac.your-tailnet.ts.net`
+
+7. Share that URL with the invited friends. It is accessible only while connected to the tailnet.
+
+To inspect or disable sharing:
+
+```bash
+tailscale serve status
+tailscale serve reset
+```
+
+## User roles
+
+### Master
+
+- Uses a normal private finance workspace
+- Creates personal usernames and temporary PINs
+- Enables or disables access
+- Permanently deletes a user only after typing the exact username
+- Cannot inspect or export another user's finance data
+
+### Personal user
+
+- Signs in with username and six-digit PIN
+- Sees only their own dashboard and financial records
+- Can change their PIN
+- Can export their own CSV and JSON backup
+
+There is no household dashboard, combined reporting, shared transaction view, or anonymous/public information.
+
+## Backups
+
+Every user can download a personal JSON backup and CSV export. For a complete server backup:
+
+1. Quit Noir Ledger.
+2. Copy `finance.db` to Google Drive or another safe location.
+3. Restart Noir Ledger.
+
+Do not run the live SQLite database directly from a Google Drive-synchronised folder. Use Drive only for stopped/snapshot backup copies.
+
+## Local development
 
 Requires Node.js 20+ and pnpm.
 
@@ -45,55 +99,25 @@ pnpm install
 pnpm dev
 ```
 
-Open `http://localhost:5173`. Express runs on port `3001`; SQLite is created at `data/finance.db`.
+Open `http://localhost:5173`. The frontend proxies the Express API on `127.0.0.1:3001`.
 
-Build and run the production web/server edition:
-
-```bash
-pnpm build:web
-pnpm start
-```
-
-Then open `http://127.0.0.1:3001`.
-
-## Build the browser-hosted edition
+Use a temporary database during authentication testing:
 
 ```bash
-pnpm build:pages
+NOIR_DATA_DIR=/tmp/noir-ledger-test pnpm start
 ```
-
-This creates a static `dist/` bundle configured for the `/Personal_finance_dashboard/` GitHub Pages path. The workflow in `.github/workflows/pages.yml` builds and deploys it on every push to `main`.
-
-In GitHub, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions** once. Deployment status appears in the **Actions** tab.
 
 ## Build the macOS app
-
-Launch a development desktop build:
-
-```bash
-pnpm desktop:dev
-```
-
-Create `.dmg` installers:
 
 ```bash
 pnpm desktop:dist
 ```
 
-Installers are written to `release/`. The macOS workflow can also build them on GitHub: open **Actions → Build macOS desktop app → Run workflow** and download the `Noir-Ledger-macOS` artifact after it completes.
+Installers are written to `release/`. The GitHub workflow builds both Apple Silicon and Intel installers when a version tag is pushed.
 
-## Backups
+## Limitations
 
-- Web edition: use **Settings → Download JSON backup** or **Export all CSV**.
-- Desktop edition: use the same in-app actions, or quit the app and copy the SQLite database from Application Support.
-- Never commit `data/finance.db`; database files are excluded by `.gitignore`.
-
-## Privacy model
-
-Noir Ledger has no analytics, paid services, external finance APIs, or cloud database. GitHub Pages hosts only the application code. Financial data remains on the browser/device where it was entered.
-
-## Current limitations
-
-- Browser data does not automatically sync between devices.
-- macOS installers are not code-signed or notarized until an Apple Developer certificate is configured.
-- Receipt attachments and automatic recurring-entry generation remain future enhancements.
+- The host Mac must stay online for friends to connect.
+- Users cannot recover forgotten PINs themselves; the master must replace or recreate the account.
+- The installer is not code-signed or notarized until an Apple Developer certificate is configured.
+- Automatic Google Drive backups, receipt uploads, and recurring-entry generation are future enhancements.

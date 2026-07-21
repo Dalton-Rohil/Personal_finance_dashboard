@@ -1,9 +1,9 @@
 {
   "name": "noir-ledger",
   "productName": "Noir Ledger",
-  "description": "Private premium household finance tracker for web and macOS",
+  "description": "Private premium personal finance tracker for web and macOS",
   "author": "Dalton Rohil",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "main": "desktop/main.cjs",
@@ -11,18 +11,15 @@
     "dev": "concurrently \"tsx watch server/index.ts\" \"vite\"",
     "build": "pnpm build:web",
     "build:web": "tsc -b && vite build",
-    "build:pages": "tsc -b && vite build --mode pages",
     "build:server": "esbuild server/index.ts --bundle --platform=node --format=cjs --outfile=desktop-dist/server.cjs --external:better-sqlite3",
     "start": "tsx server/index.ts",
     "test": "vitest run",
     "desktop:dev": "pnpm build:web && pnpm build:server && electron desktop/main.cjs",
-    "desktop:dist": "pnpm build:web && pnpm build:server && electron-builder --mac dmg"
+    "desktop:dist": "pnpm build:web && pnpm build:server && electron-rebuild -f -w better-sqlite3 && electron-builder --mac dmg"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
     "better-sqlite3": "latest",
-    "cors": "latest",
-    "date-fns": "latest",
     "express": "latest",
     "lucide-react": "latest",
     "recharts": "latest",
@@ -32,7 +29,6 @@
   },
   "devDependencies": {
     "@types/better-sqlite3": "latest",
-    "@types/cors": "latest",
     "@types/express": "latest",
     "@types/node": "latest",
     "@types/react": "latest",
@@ -40,6 +36,7 @@
     "concurrently": "latest",
     "electron": "latest",
     "electron-builder": "latest",
+    "@electron/rebuild": "latest",
     "esbuild": "latest",
     "tsx": "latest",
     "typescript": "latest",
