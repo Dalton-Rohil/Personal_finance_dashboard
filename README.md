@@ -29,7 +29,7 @@ Each login has a completely separate financial workspace. The master account can
 
 ## Install on the host Mac
 
-Download `Noir-Ledger-2.1.0-arm64.dmg` from the latest GitHub Release, open it, and drag **Noir Ledger** into **Applications**.
+Download `Noir-Ledger-2.1.1-arm64.dmg` from the latest GitHub Release, open it, and drag **Noir Ledger** into **Applications**.
 
 The app is not Apple-notarized. For the first launch, Control-click **Noir Ledger**, choose **Open**, then confirm.
 
