@@ -1,6 +1,6 @@
 export type MoneyRow={type:string;amountPaise:number};
-const incomeTypes=new Set(['income','loan_repayment_received','refund']);
-const expenseTypes=new Set(['expense']);
+const incomeTypes=new Set(['income','refund','investment_dividend']);
+const expenseTypes=new Set(['expense','fund_spend']);
 export function summarise(rows:MoneyRow[]){
   const income=rows.filter(r=>incomeTypes.has(r.type)).reduce((s,r)=>s+r.amountPaise,0);
   const expenses=rows.filter(r=>expenseTypes.has(r.type)).reduce((s,r)=>s+r.amountPaise,0);

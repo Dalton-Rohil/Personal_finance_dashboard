@@ -3,7 +3,7 @@
   "productName": "Noir Ledger",
   "description": "Private premium personal finance tracker for web and macOS",
   "author": "Dalton Rohil",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "main": "desktop/main.cjs",

@@ -4,6 +4,17 @@ Noir Ledger is a private, self-hosted personal-finance application for a small g
 
 Each login has a completely separate financial workspace. The master account can create, disable, or permanently delete users, but cannot see another user's transactions, balances, goals, investments, debts, reports, or backups.
 
+## What is included in v2.1.0
+
+- Premium one-screen dashboard with cash flow, spending mix, financial health, net worth, goals, and loan commitments
+- Unified Activity ledger for income, expenses, transfers, savings, investments, debts, and loans
+- Manual bank, cash, and credit-card accounts with live balances and no bank connection
+- Personal goals and recurring monthly funds linked to the account holding the money
+- Personal debts and structured loans with repayments, EMIs, foreclosure, and live outstanding balances
+- Aggregate stock portfolios, mutual funds, SIPs, deposits, bonds, valuations, dividends, and payouts
+- Interactive reports with date filters, category and account charts, tag intelligence, icons, and financial insights
+- Apple Silicon desktop application and private browser access through the host Mac
+
 ## Privacy model
 
 - No public registration
@@ -18,7 +29,7 @@ Each login has a completely separate financial workspace. The master account can
 
 ## Install on the host Mac
 
-Download `Noir-Ledger-2.0.1-arm64.dmg`, open it, and drag **Noir Ledger** into **Applications**.
+Download `Noir-Ledger-2.1.0-arm64.dmg` from the latest GitHub Release, open it, and drag **Noir Ledger** into **Applications**.
 
 The app is not Apple-notarized. For the first launch, Control-click **Noir Ledger**, choose **Open**, then confirm.
 

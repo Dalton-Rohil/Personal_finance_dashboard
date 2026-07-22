@@ -1,7 +1,7 @@
 const{app,BrowserWindow,shell}=require('electron');
 const path=require('node:path');
 
-const PORT=3219;
+const PORT=Number(process.env.NOIR_PORT||3219);
 let mainWindow;
 
 async function start(){
